@@ -55,10 +55,11 @@ function initNavigation() {
 
   // Mobile Menu Hamburguer Toggle
   if (navToggle && navMenu) {
-    navToggle.addEventListener('click', () => {
-      const isOpen = navMenu.classList.toggle('open');
+    const setMenuState = (isOpen) => {
+      navMenu.classList.toggle('open', isOpen);
+      navToggle.setAttribute('aria-expanded', String(isOpen));
       const lines = navToggle.querySelectorAll('.hamburger-line');
-      
+
       if (isOpen) {
         lines[0].style.transform = 'translateY(7px) rotate(45deg)';
         lines[1].style.opacity = '0';
@@ -68,17 +69,30 @@ function initNavigation() {
         lines[1].style.opacity = '1';
         lines[2].style.transform = 'none';
       }
+    };
+
+    navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.addEventListener('click', () => {
+      setMenuState(!navMenu.classList.contains('open'));
     });
-    
+
     // Close mobile menu when nav link clicked
     navMenu.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
-        navMenu.classList.remove('open');
-        const lines = navToggle.querySelectorAll('.hamburger-line');
-        lines[0].style.transform = 'none';
-        lines[1].style.opacity = '1';
-        lines[2].style.transform = 'none';
+        setMenuState(false);
       });
+    });
+
+    // Close mobile menu when clicking outside or pressing Escape
+    document.addEventListener('click', (e) => {
+      if (navMenu.classList.contains('open') && !navMenu.contains(e.target) && !navToggle.contains(e.target)) {
+        setMenuState(false);
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navMenu.classList.contains('open')) {
+        setMenuState(false);
+      }
     });
   }
 }
@@ -166,10 +180,9 @@ function checkOpenStatus() {
         break;
     }
     
-    // Update dynamic status badges in UI
-    const statusPill = document.getElementById('status-pill');
-    const statusText = document.getElementById('status-text');
-    if (statusPill && statusText) {
+    // Update all dynamic status badges in UI (hero & schedule card)
+    document.querySelectorAll('.status-pill').forEach(statusPill => {
+      const statusText = statusPill.querySelector('.status-text') || statusPill;
       if (isOpen) {
         statusPill.className = 'status-pill open';
         statusText.innerHTML = '<span class="status-pulse"></span>Abierto ahora';
@@ -177,7 +190,7 @@ function checkOpenStatus() {
         statusPill.className = 'status-pill closed';
         statusText.innerHTML = '<span class="status-pulse"></span>Cerrado ahora';
       }
-    }
+    });
     
     // Highlight current day in schedule table
     const dayMap = {

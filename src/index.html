@@ -32,7 +32,7 @@
   <meta name="theme-color" content="#C92418">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/styles.css?v=2">
 
   <!-- Schema.org JSON-LD local SEO -->
   <script type="application/ld+json">
@@ -57,8 +57,8 @@
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": 39.584347,
-      "longitude": 2.656641
+      "latitude": 39.5813556,
+      "longitude": 2.6508791
     },
     "openingHoursSpecification": [
       {
@@ -111,7 +111,7 @@
           <li><a href="#contacto" class="nav-link">Contacto</a></li>
           
           <!-- Instagram Link in Mobile Menu -->
-          <li style="display: none;" class="mobile-only-item">
+          <li class="mobile-only-item">
             <a href="https://www.instagram.com/elfogondeevelin1/" target="_blank" rel="noopener" class="nav-link">Instagram</a>
           </li>
         </ul>
@@ -165,7 +165,7 @@
             <div class="hero-badge-icon">📍</div>
             <div class="hero-badge-text">
               <div id="status-pill" class="status-pill closed">
-                <span id="status-text"><span class="status-pulse"></span>Cargando...</span>
+                <span id="status-text" class="status-text"><span class="status-pulse"></span>Cargando...</span>
               </div>
               <p>Carrer del Pare Bartomeu Pou, 18a</p>
             </div>
@@ -497,11 +497,11 @@
         <!-- Google Maps Embed Map -->
         <div class="map-container">
           <iframe 
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3075.760100412351!2d2.65445237648348!3d39.5843471060933!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12979257bb523c91%3A0xe54d3ca2f39c8789!2sCarrer%20del%20Pare%20Bartomeu%20Pou%2C%2018%2C%2007003%20Palma%2C%20Illes%20Balears!5e0!3m2!1ses!2ses!4v1719100000000!5m2!1ses!2ses" 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3075.035082019274!2d2.648304176020979!3d39.581359706058265!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x129792f863ec4b0b%3A0xcc8f95ad0dd9356e!2sBar%20restaurante%20El%20fogon%20de%20%22Evelin%22!5e0!3m2!1ses!2ses!4v1794390991035!5m2!1ses!2ses" 
             allowfullscreen="" 
             loading="lazy" 
             referrerpolicy="no-referrer-when-downgrade"
-            title="Ubicación de Bar Restaurante El Fogón de Evelin en Google Maps">
+            title="Ubicación de Bar Restaurante El Fogón de Evelin en Carrer del Pare Bartomeu Pou, 18a, Nord, 07003 Palma, Illes Balears">
           </iframe>
         </div>
 
@@ -510,7 +510,7 @@
           <div class="info-card">
             <div class="info-card-header">
               <div class="info-card-icon">📍</div>
-              <div>
+              <div class="info-card-heading">
                 <h3>Nuestra Dirección</h3>
                 <p class="address-text">Carrer del Pare Bartomeu Pou, 18a, Nord, 07003 Palma, Illes Balears</p>
               </div>
@@ -521,14 +521,14 @@
           </div>
 
           <div class="info-card">
-            <div class="info-card-header" style="margin-bottom: 24px;">
+            <div class="info-card-header schedule-card-header">
               <div class="info-card-icon">⏰</div>
-              <div style="flex-grow: 1;">
-                <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div class="info-card-heading">
+                <div class="schedule-header-row">
                   <h3>Horario de Apertura</h3>
                   <!-- JS dynamically toggles class open/closed and highlights today's row -->
-                  <div id="status-pill" class="status-pill closed">
-                    <span id="status-text"><span class="status-pulse"></span>Consultando...</span>
+                  <div id="schedule-status-pill" class="status-pill closed">
+                    <span class="status-text"><span class="status-pulse"></span>Consultando...</span>
                   </div>
                 </div>
               </div>
@@ -709,6 +709,6 @@
   </a>
 
   <!-- Script -->
-  <script src="assets/js/app.js"></script>
+  <script src="assets/js/app.js?v=2"></script>
 </body>
 </html>
