@@ -32,7 +32,7 @@
   <meta name="theme-color" content="#C92418">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/styles.css?v=3">
+  <link rel="stylesheet" href="assets/css/styles.css?v=4">
 
   <!-- Schema.org JSON-LD local SEO -->
   <script type="application/ld+json">
@@ -159,15 +159,15 @@
           <img src="assets/img/logo.png" alt="Logo de El Fogón de Evelin" class="hero-logo" width="1254" height="1254">
           
           <!-- Status indicator (updated by JS) -->
-          <div class="hero-badge">
-            <div class="hero-badge-icon">📍</div>
+          <a href="#horarios" class="hero-badge" aria-label="Ver horario de apertura" aria-describedby="status-text hero-address">
+            <div class="hero-badge-icon" aria-hidden="true">📍</div>
             <div class="hero-badge-text">
               <div id="status-pill" class="status-pill closed">
                 <span id="status-text" class="status-text"><span class="status-pulse"></span>Cargando...</span>
               </div>
-              <p>Carrer del Pare Bartomeu Pou, 18a</p>
+              <p id="hero-address">Carrer del Pare Bartomeu Pou, 18a</p>
             </div>
-          </div>
+          </a>
         </div>
       </div>
     </div>
@@ -513,12 +513,12 @@
                 <p class="address-text">Carrer del Pare Bartomeu Pou, 18a, Nord, 07003 Palma, Illes Balears</p>
               </div>
             </div>
-            <a href="https://maps.app.goo.gl/kX37Z5Q6g1LgMecQ6" target="_blank" rel="noopener" class="cta-btn cta-btn-outline" style="width: 100%; justify-content: center;">
+            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Carrer%20del%20Pare%20Bartomeu%20Pou%2C%2018a%2C%2007003%20Palma%2C%20Illes%20Balears%2C%20Espa%C3%B1a&amp;destination_place_id=ChIJC0vsY_iSlxIRbjXZDa2Vj8w" target="_blank" rel="noopener" class="cta-btn cta-btn-outline" style="width: 100%; justify-content: center;">
               ¿Cómo llegar en Google Maps?
             </a>
           </div>
 
-          <div class="info-card">
+          <div class="info-card" id="horarios" tabindex="-1">
             <div class="info-card-header schedule-card-header">
               <div class="info-card-icon">⏰</div>
               <div class="info-card-heading">

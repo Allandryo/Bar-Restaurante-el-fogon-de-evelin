@@ -384,6 +384,15 @@ header.scrolled .logo-img {
   box-shadow: var(--shadow-md);
 }
 
+.hero-badge:hover .hero-badge-text p {
+  text-decoration: underline;
+}
+
+.hero-badge:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -4px;
+}
+
 .hero-badge-icon {
   width: 40px;
   height: 40px;
@@ -818,6 +827,10 @@ header.scrolled .logo-img {
 .info-card-heading {
   flex: 1;
   min-width: 0;
+}
+
+#horarios {
+  scroll-margin-top: 6rem;
 }
 
 .schedule-card-header {
